@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram — Technical Case Study | Web Technology</title>
+<style>
+:root{
+  --bg:#fafafc;--panel:#ffffff;--panel2:#f1f1f7;--line:#e2e2ec;--text:#1c1c28;--mute:#6a6a80;
+  --g:linear-gradient(135deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5);
+  --pink:#d62976;--orange:#fa7e1e;--purple:#962fbf;--blue:#4f5bd5;--ok:#0f8a57;--warn:#a86b00;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#c2185b}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,250,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px}
+nav a{color:var(--mute);text-decoration:none;font-size:13px}
+nav a:hover,nav a.on{color:#000;font-weight:600}
+.hero{padding:140px 0 80px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-200px;background:var(--g);filter:blur(140px);opacity:.22;border-radius:50%}
+.eyebrow{letter-spacing:.18em;font-size:12px;color:var(--mute);text-transform:uppercase}
+h1{font-size:clamp(48px,9vw,96px);line-height:1;margin:12px 0 18px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:#3d3d52;max-width:760px}
+.rq{margin:32px 0;padding:20px 24px;border-left:4px solid var(--pink);background:var(--panel);border-radius:0 12px 12px 0;max-width:760px}
+.rq small{color:var(--pink);letter-spacing:.15em;font-weight:700}
+.rq p{margin:6px 0 0;font-size:20px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
+.team div,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.team span{display:block;font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.num{font-size:12px;letter-spacing:.2em;color:var(--pink);font-weight:700}
+h2{font-size:clamp(28px,4vw,42px);margin:6px 0 8px;line-height:1.15}
+.sub{color:var(--mute);font-size:18px;margin:0 0 32px;max-width:800px}
+h3{margin:36px 0 14px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card h4{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:#4a4a60;font-size:15px}
+.card .n{font-size:12px;color:var(--pink);font-weight:700;letter-spacing:.12em}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f6f3fa}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;background:#e8e8f6;color:#3a3f9a;white-space:nowrap}
+.tag.V{background:#dcf5ea;color:var(--ok)}.tag.A{background:#fdf0d2;color:var(--warn)}.tag.mix{background:#ece6fb;color:#6a3fd0}
+.tag.bad{background:#fde1e5;color:#c4263f}
+.stat{font-size:40px;font-weight:800;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.callout{margin-top:24px;padding:16px 20px;border-radius:12px;background:linear-gradient(135deg,#fdeef5,#eef0ff);border:1px solid #e6cfe0}
+.legend{margin-top:20px;font-size:13px;color:var(--mute)}
+.src{margin-top:18px;font-size:12.5px;color:#7a7a90}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative}
+.timeline>div{padding:18px 18px 0 0;border-top:3px solid var(--pink);position:relative}
+.timeline>div:before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--pink)}
+.timeline b{display:block;font-size:20px;margin-top:6px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 130px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;position:relative}
+.step i{font-style:normal;display:block;font-size:11px;color:var(--pink);font-weight:700;letter-spacing:.12em}
+.step small{display:block;color:var(--mute);font-size:12.5px}
+.lanes{display:grid;gap:10px}
+.lane{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:stretch}
+.lane>b{background:var(--panel2);border-radius:10px;padding:12px;font-size:12px;letter-spacing:.1em;display:flex;align-items:center}
+.lane>div{display:flex;flex-wrap:wrap;gap:8px}
+.lane .step{flex:1 1 150px}
+.step.async{border-style:dashed;border-color:var(--orange)}
+.bits{display:flex;border-radius:12px;overflow:hidden;font-size:14px;margin:8px 0}
+.bits div{padding:16px 10px;text-align:center}
+.bits b{display:block;font-size:20px}
+.funnel .f{margin:8px auto;padding:14px 20px;border-radius:10px;color:#fff;max-width:var(--w);background:var(--c)}
+.funnel .f small{display:block;opacity:.85}
+.arch{display:grid;gap:10px}
+.arch .row{display:grid;grid-template-columns:120px 1fr;gap:12px}
+.arch .row>b{background:var(--panel2);padding:14px;border-radius:10px;font-size:12px;letter-spacing:.1em;display:flex;align-items:center}
+.arch .row>div{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:14px}
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.list li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.pro li:before{content:"✓  ";color:var(--ok);font-weight:700}
+.con li:before{content:"!  ";color:#c4263f;font-weight:700}
+.layers{display:grid;gap:8px}
+.layers div{padding:12px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.layers span{font-weight:800;color:var(--pink)}
+.srv{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.srv .chip{background:#f6effc}
+.refs{counter-reset:r;list-style:none;padding:0;display:grid;gap:10px}
+.refs li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 52px;position:relative;font-size:14.5px}
+.refs li:before{counter-increment:r;content:counter(r,decimal-leading-zero);position:absolute;left:16px;color:var(--pink);font-weight:800}
+.refs small{display:block;color:var(--mute)}
+footer{padding:60px 0;text-align:center;border-top:1px solid var(--line);color:var(--mute)}
+footer h2{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:640px){.lane,.arch .row{grid-template-columns:1fr}.hero{padding-top:110px}}
+
+/* ---------- animations ---------- */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;will-change:transform}
+.bgfx i:nth-child(1){width:520px;height:520px;background:#feda75;left:-120px;top:5%;animation:f1 22s ease-in-out infinite alternate}
+.bgfx i:nth-child(2){width:600px;height:600px;background:#d62976;right:-180px;top:25%;animation:f2 28s ease-in-out infinite alternate}
+.bgfx i:nth-child(3){width:560px;height:560px;background:#962fbf;left:25%;bottom:-220px;animation:f3 32s ease-in-out infinite alternate}
+.bgfx i:nth-child(4){width:420px;height:420px;background:#4f5bd5;right:20%;top:-120px;animation:f1 26s ease-in-out infinite alternate-reverse}
+@keyframes f1{to{transform:translate(160px,120px) scale(1.2)}}
+@keyframes f2{to{transform:translate(-200px,-80px) scale(.85)}}
+@keyframes f3{to{transform:translate(140px,-160px) scale(1.15)}}
+#pts{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:60}
+h1{background-size:250% 250%;animation:shift 8s ease infinite,rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes shift{50%{background-position:100% 50%}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.hero .eyebrow{animation:rise .8s both}.hero .lead{animation:rise .9s .15s both}.hero .rq{animation:rise .9s .3s both}.hero .team{animation:rise .9s .45s both}
+nav b{display:inline-block;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.card,.chip,.step,.list li,.team div{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover,.step:hover,.list li:hover,.team div:hover{transform:translateY(-5px)!important;box-shadow:0 12px 28px rgba(214,41,118,.18);border-color:#e9a6c6}
+.chip:hover{transform:translateY(-3px)!important;box-shadow:0 8px 18px rgba(150,47,191,.18)}
+.stat{background-size:200% 200%;animation:shift 6s ease infinite}
+.step.async{animation:dash 2.2s ease-in-out infinite}
+@keyframes dash{50%{border-color:var(--pink);box-shadow:0 0 0 4px rgba(214,41,118,.1)}}
+.timeline>div:before{animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(214,41,118,.5)}100%{box-shadow:0 0 0 14px rgba(214,41,118,0)}}
+.bits div{transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.bits.in div{transform:none}.bits.in div:nth-child(2){transition-delay:.25s}.bits.in div:nth-child(3){transition-delay:.5s}
+.funnel .f{transform:scaleX(.2);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.funnel.in .f{transform:none;opacity:1}
+.funnel.in .f:nth-child(2){transition-delay:.15s}.funnel.in .f:nth-child(3){transition-delay:.3s}.funnel.in .f:nth-child(4){transition-delay:.45s}.funnel.in .f:nth-child(5){transition-delay:.6s}
+.timeline>div{border-top-color:transparent;background:linear-gradient(var(--pink),var(--pink)) top left/0 3px no-repeat;transition:background-size 1s ease}
+.timeline.in>div{background-size:100% 3px}
+nav a.on{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.rv,.funnel .f,.bits div{opacity:1!important;transform:none!important}#pts{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div><div class="bgfx"><i></i><i></i><i></i><i></i></div><canvas id="pts"></canvas>
+<nav><div class="wrap"><b>Instagram</b>
+<a href="#s1">Overview</a><a href="#s2">Workflow</a><a href="#s3">Infrastructure</a><a href="#s4">Tech stack</a><a href="#s5">APIs</a><a href="#s6">Data &amp; media</a><a href="#s7">Architecture</a><a href="#s8">DevOps</a><a href="#s9">AI</a><a href="#s10">Security</a><a href="#s11">Scalability</a><a href="#s12">Business</a><a href="#s13">Competitors</a><a href="#s14">Outlook</a><a href="#s15">References</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Technical Case Study &nbsp;|&nbsp; Web Technology</div>
+  <h1>Instagram</h1>
+  <p class="lead">Architecture, Technology Stack and Engineering Practices of a Global Photo and Video Sharing Platform</p>
+  <div class="rq"><small>RESEARCH QUESTION</small><p>How does a Python/Django-based platform serve billions of users?</p></div>
+  <div class="team">
+    <div><span>Presented by</span>Krish Harsola (13), Chiranjilal Kumawat (29), Dhruv Madderlawar (43), Ishika Mahadar (45)</div>
+    <div><span>Group no.</span>11</div>
+    <div><span>Class</span>TYCS-G</div>
+    <div><span>Faculty</span>Prof. Rohini Jadhav</div>
+    <div><span>Academic year</span>2026–27</div>
+  </div>
+</div></header>
+
+<main>
+<section id="s1"><div class="wrap">
+  <div class="num">01 · APPLICATION PROFILE</div>
+  <h2>Application Overview and Workflow</h2>
+  <p class="sub">Instagram combines content creation, social graph and recommendation in one product.</p>
+  <div class="grid" style="margin-bottom:28px">
+    <div class="card"><div class="stat">3 billion</div>monthly active users (Meta, September 2025)</div>
+    <div class="card"><div class="stat">2010</div>Founded by Kevin Systrom and Mike Krieger <span class="tag V">V</span></div>
+    <div class="card"><div class="stat">2012</div>Acquired by Facebook, announced at about USD 1 billion <span class="tag V">V</span></div>
+  </div>
+  <div class="tbl"><table><tbody>
+    <tr><th>Application</th><td>Instagram (Web, Android, iOS)</td></tr>
+    <tr><th>Owner</th><td>Meta Platforms, Inc.</td></tr>
+    <tr><th>Domain</th><td>Social networking and media sharing</td></tr>
+    <tr><th>Purpose</th><td>Share photos, videos, Stories and Reels; messaging; content discovery</td></tr>
+    <tr><th>Target users</th><td>Individuals, creators, brands, small businesses (generally 13+)</td></tr>
+    <tr><th>Problem addressed</th><td>Fast, mobile-first visual communication with personalised discovery and monetisation for creators and businesses</td></tr>
+  </tbody></table></div>
+
+  <h3>Core features</h3>
+  <div class="grid">
+    <div class="card"><h4>Feed</h4><p>Photo, video and carousel posts from followed accounts</p></div>
+    <div class="card"><h4>Stories</h4><p>24-hour media; Highlights preserve them</p></div>
+    <div class="card"><h4>Reels</h4><p>Short video and algorithm-driven discovery</p></div>
+    <div class="card"><h4>Explore</h4><p>Personalised content from unfollowed accounts</p></div>
+    <div class="card"><h4>Direct</h4><p>1:1 and group messaging, Notes, Broadcast Channels</p></div>
+    <div class="card"><h4>Professional tools</h4><p>Insights, shopping tags, ads and Live</p></div>
+  </div>
+</div></section>
+
+<section id="s2"><div class="wrap">
+  <div class="num">02 · WORKFLOW</div>
+  <h2>Post life cycle — three-lane workflow</h2>
+  <p class="sub">Illustrative architecture. Dashed outlines mark asynchronous jobs.</p>
+  <div class="lanes">
+    <div class="lane"><b>USER</b><div>
+      <div class="step"><i>1</i>Sign up / log in</div>
+      <div class="step"><i>3</i>Create profile &amp; follow accounts</div>
+      <div class="step"><i>4</i>Upload photo / Reel <small>client compress</small></div>
+      <div class="step"><i>9</i>Like, comment, share, save</div></div></div>
+    <div class="lane"><b>INSTAGRAM BACKEND</b><div>
+      <div class="step"><i>2</i>Authenticate</div>
+      <div class="step"><i>5</i>Store metadata; return media ID</div>
+      <div class="step"><i>8</i>Serve ranked feed</div>
+      <div class="step"><i>↳</i>Record engagement</div></div></div>
+    <div class="lane"><b>BACKGROUND SYSTEMS</b><div>
+      <div class="step async"><i>6 · async job</i>Transcode video; make thumbnails</div>
+      <div class="step async"><i>7</i>Blob storage; CDN delivery</div>
+      <div class="step async"><i>10 · async job</i>Fan out notifications; update signals / analytics</div></div></div>
+  </div>
+  <div class="callout"><b>Key idea:</b> acknowledge the upload promptly; defer costly processing and analytics to background work.</div>
+  <p class="src">Sources: Instagram Help Centre • Meta Engineering (video processing, 2022; Explore ranking, 2023; notifications, 2025)</p>
+</div></section>
+
+<section id="s3"><div class="wrap">
+  <div class="num">03 · HOSTING</div>
+  <h2>Server and Hosting Infrastructure</h2>
+  <p class="sub">Instagram moved from rented cloud servers to Meta’s own data centres as it scaled.</p>
+  <div class="timeline">
+    <div><span class="tag V">V</span><b>2010</b>Launch on Amazon EC2</div>
+    <div><span class="tag V">V</span><b>2012</b>Facebook acquisition; AWS retained</div>
+    <div><span class="tag V">V</span><b>2013–2014</b>Migration to Facebook data centres; minimal disruption</div>
+    <div><span class="tag V">V</span><b>Today</b>Meta’s globally distributed data centres</div>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div><h3>Early stack (2010–2012)</h3><div class="tbl"><table><tbody>
+      <tr><td>Hosting</td><td>Ubuntu on EC2; AWS ELB + Nginx</td></tr>
+      <tr><td>Web tier</td><td>Django application; Gunicorn WSGI</td></tr>
+      <tr><td>Database</td><td>PostgreSQL; PgBouncer pooling</td></tr>
+      <tr><td>Cache / data</td><td>Memcached cache; Redis in-memory store</td></tr>
+      <tr><td>Async jobs</td><td>Gearman; Celery + RabbitMQ (2013)</td></tr>
+      <tr><td>Media / errors</td><td>S3 + CloudFront CDN; Sentry</td></tr>
+    </tbody></table></div></div>
+    <div><h3>Current environment</h3><div class="tbl"><table><tbody>
+      <tr><td>Web tier</td><td>Python/Django (2023); container setup uncertain <span class="tag mix">V/A</span></td></tr>
+      <tr><td>Data layer</td><td>PostgreSQL, Cassandra, Redis, Memcached (historical) <span class="tag V">V</span></td></tr>
+      <tr><td>Network</td><td>Meta caching, CDN and global network <span class="tag V">V</span></td></tr>
+      <tr><td>Social graph</td><td>TAO documented at Instagram in 2018 <span class="tag V">V</span></td></tr>
+      <tr><td>Media storage</td><td>Distributed blob storage; exact system unknown <span class="tag A">A</span></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="callout"><b>Why move?</b> Greater hardware and network control, lower costs at scale and shared Facebook infrastructure. <span class="tag A">A: inferred</span></div>
+  <p class="legend"><span class="tag V">V</span> publicly documented &nbsp; <span class="tag A">A</span> inferred / unconfirmed today &nbsp; <span class="tag mix">V/A</span> mixed evidence</p>
+  <p class="src">Sources: Instagram Engineering (2011, 2015); PyCon (2013); USENIX (2018); Meta Engineering (2022–2026).</p>
+</div></section>
+
+<section id="s4"><div class="wrap">
+  <div class="num">04 · TECHNOLOGY</div>
+  <h2>Web Technologies, Libraries and Tools</h2>
+  <p class="sub">Python/Django backend; React and native clients. PHP/GraphQL transition underway.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Layer</th><th>Technology</th><th>Role</th><th>Evidence scope</th><th>Status</th></tr></thead>
+    <tbody id="stack"></tbody></table></div>
+  <div class="grid" style="margin-top:28px">
+    <div class="card"><div class="n">01</div><h4>Python GC tuning</h4><p><b>10% capacity gain.</b> Cyclic GC disabled to reduce copy-on-write (2017).</p></div>
+    <div class="card"><div class="n">02</div><h4>Python 3 migration</h4><p><b>Gradual rollout.</b> One codebase; staged traffic and tests (2017).</p></div>
+    <div class="card"><div class="n">03</div><h4>Open-source output</h4><p><b>Tools shared publicly:</b> Cinder, Pyre, Pysa, LibCST, IGListKit; Fresco (Meta).</p></div>
+  </div>
+  <div class="callout"><b>2026 update:</b> Python → PHP monoliths via federated GraphQL API; completion not established.</div>
+  <p class="legend"><span class="tag V">V</span> documented (historical where indicated) &nbsp; <span class="tag A">A</span> inferred / not confirmed &nbsp; <span class="tag mix">M</span> Meta-wide evidence; Instagram-specific use not necessarily established</p>
+  <p class="src">Sources: Instagram Engineering; Meta Engineering; GraphQLConf 2026; PyCon 2017; official open-source repositories.</p>
+</div></section>
+
+<section id="s5"><div class="wrap">
+  <div class="num">05 · INTEGRATION</div>
+  <h2>Services and APIs</h2>
+  <p class="sub">Developer APIs connect professional accounts to tools and shared Meta services.</p>
+  <h3>Internal vs external services</h3>
+  <div class="arch">
+    <div class="row"><b>INBOUND</b><div><div class="chip">Mobile / web <small style="color:var(--mute)">HTTPS; JSON / GraphQL</small></div><div class="chip">Third-party apps <small style="color:var(--mute)">Instagram Platform APIs</small></div></div></div>
+    <div class="row"><b>CORE</b><div><div class="chip" style="border-color:var(--pink)">Instagram Backend <small style="color:var(--mute)">Django / evolving stack</small></div></div></div>
+    <div class="row"><b>OUTBOUND / SHARED</b><div>
+      <div class="chip">Apple APNs <small style="color:var(--mute)">iOS push [A]</small></div>
+      <div class="chip">Firebase FCM <small style="color:var(--mute)">Android push [A]</small></div>
+      <div class="chip">Email / SMS gateways <small style="color:var(--mute)">Recovery &amp; alerts [A]</small></div>
+      <div class="chip">Meta Ads systems <small style="color:var(--mute)">Delivery &amp; reporting [V]</small></div>
+      <div class="chip">Meta Accounts Center <small style="color:var(--mute)">Connected logins [V]</small></div>
+      <div class="chip">Meta Pay <small style="color:var(--mute)">Eligible payments [V]</small></div></div></div>
+  </div>
+  <p class="src">Illustrative connections; exact routing not public.</p>
+
+  <h3>Developer API catalogue</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>API</th><th>Purpose</th><th>Auth</th><th>Status</th></tr></thead><tbody>
+    <tr><td>Instagram API (Graph API)</td><td>Publishing, insights, comment moderation</td><td>OAuth token</td><td><span class="tag V">V • Active</span></td></tr>
+    <tr><td>Instagram Messaging</td><td>Business messaging &amp; automation</td><td>OAuth token</td><td><span class="tag V">V • Active</span></td></tr>
+    <tr><td>Marketing API</td><td>Campaigns &amp; reporting</td><td>OAuth token</td><td><span class="tag V">V • Active</span></td></tr>
+    <tr><td>Instagram oEmbed</td><td>Embed public posts</td><td>Access token</td><td><span class="tag V">V • Active</span></td></tr>
+    <tr><td>Basic Display API</td><td>Former consumer read-only access</td><td>OAuth (historical)</td><td><span class="tag bad">Retired 04 Dec 2024</span></td></tr>
+    <tr><td>Webhooks</td><td>Events to developer servers</td><td>Verify token + HMAC signature</td><td><span class="tag V">V • Active</span></td></tr>
+  </tbody></table></div>
+  <div class="cols" style="margin-top:20px">
+    <div class="card"><h4>Integrations</h4><p>Shopify, Canva, Hootsuite, Buffer, Meta Business Suite</p></div>
+    <div class="card"><h4>Authentication</h4><p>Email/phone + password; SMS/app 2FA; linked Meta accounts <span class="tag V">V</span>. Session-token implementation undisclosed <span class="tag A">A</span>.</p></div>
+    <div class="card"><h4>Access model</h4><p>OAuth: scoped access • Rate limits • Webhooks: event-driven callbacks</p></div>
+  </div>
+  <p class="src">Sources: Meta for Developers (Instagram Platform, Marketing API, Webhooks); Meta Newsroom. Meta Pay availability varies by market.</p>
+</div></section>
+
+<section id="s6"><div class="wrap">
+  <div class="num">06 · TECHNICAL FEATURES</div>
+  <h2>Data, IDs, Caching and Media</h2>
+  <p class="sub">Sharding, time-sortable IDs and layered caching supported early scale.</p>
+  <h3>64-bit ID design &amp; logical sharding <span class="tag V">V · historical</span></h3>
+  <div class="bits">
+    <div style="flex:41;background:#962fbf"><b>41 bits</b>Timestamp<br><small>ms since custom epoch</small></div>
+    <div style="flex:13;background:#d62976"><b>13 bits</b>Shard ID<br><small>logical shard</small></div>
+    <div style="flex:10;background:#fa7e1e"><b>10 bits</b>Sequence<br><small>modulo 1024</small></div>
+  </div>
+  <ul class="list" style="margin-top:14px">
+    <li>PL/pgSQL generates IDs per shard; no central service.</li>
+    <li>Time-sortable; up to 1,024 IDs per shard/ms/table.</li>
+    <li>Thousands of logical shards → fewer physical servers (Shards 1–4 across PostgreSQL servers 1–2). Schema migration preserves logical shard IDs <i>(illustrative)</i>.</li>
+  </ul>
+
+  <h3>Database, cache &amp; client features</h3>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h4>Database management</h4><p>PostgreSQL shards, replicas, PgBouncer <span class="tag V">V/H</span>. Cassandra (Feed/Direct); Rocksandra / RocksDB <span class="tag V">V/H</span>.</p></div>
+    <div class="card"><div class="n">02</div><h4>Caching</h4><p>Memcached + Redis: early feeds/mappings <span class="tag V">V/H</span>. Hash buckets: 300M mappings in under 5 GB <span class="tag V">V/H</span>.</p></div>
+    <div class="card"><div class="n">03</div><h4>Authentication &amp; authorisation</h4><p>OAuth; personal/creator/business accounts; private profiles, Close Friends <span class="tag V">V</span>. Session tokens <span class="tag A">A</span>.</p></div>
+    <div class="card"><div class="n">04</div><h4>Responsive design</h4><p>Adaptive desktop/mobile web; native Android/iOS <span class="tag V">V</span>.</p></div>
+  </div>
+  <h3>Media performance</h3>
+  <div class="grid">
+    <div class="card"><h4>Image delivery</h4><p>Multiple resolutions <span class="tag V">V</span>; JPEG/WebP mix <span class="tag A">A</span>.</p></div>
+    <div class="card"><h4>Video streaming</h4><p>Adaptive bitrate / DASH, H.264 and AV1 <span class="tag V">V</span>.</p></div>
+    <div class="card"><h4>Web optimisation</h4><p>Prefetching, IndexedDB/Redux cache <span class="tag V">V/H</span>; service-worker cache, lazy loading <span class="tag A">A</span>.</p></div>
+  </div>
+  <p class="legend"><span class="tag V">V</span> documented &nbsp; H historical (current mix may differ) &nbsp; <span class="tag A">A</span> inferred/unconfirmed.</p>
+  <p class="src">Sources: Instagram Engineering (Sharding &amp; IDs, Redis hashes, Rocksandra, Making instagram.com faster); Meta Engineering (video encoding).</p>
+</div></section>
+
+<section id="s7"><div class="wrap">
+  <div class="num">07 · ARCHITECTURE</div>
+  <h2>System Architecture</h2>
+  <p class="sub">A request crosses the edge, stateless application tier and data stores; heavy work runs asynchronously.</p>
+  <div class="arch">
+    <div class="row"><b>CLIENT</b><div><div class="chip">Android app</div><div class="chip">iOS app</div><div class="chip">Web (React) [V/H]</div></div></div>
+    <div class="row"><b>EDGE</b><div><div class="chip">DNS / TLS [A]</div><div class="chip">CDN: media [V]</div><div class="chip">Load balancer / proxy [A]</div></div></div>
+    <div class="row"><b>APPLICATION</b><div><div class="chip">Django web/API tier [V/H]</div><div class="chip">Stateless replicas [A]</div></div></div>
+    <div class="row"><b>DATA</b><div><div class="chip">Memcached / Redis [V/H]</div><div class="chip">PostgreSQL shards; Cassandra [V/H]</div><div class="chip">TAO [V/H]; blob storage [A]</div></div></div>
+    <div class="row"><b>ASYNC</b><div><div class="chip" style="border-style:dashed">Queue (Celery) [V/H]</div><div class="chip" style="border-style:dashed">Transcoding [V]</div><div class="chip" style="border-style:dashed">Notifications / integrity workers [A]</div></div></div>
+    <div class="row"><b>ML</b><div><div class="chip">Candidate retrieval</div><div class="chip">Ranking models</div><div class="chip">Integrity classifiers [A]</div></div></div>
+    <div class="row"><b>EXTERNAL</b><div><div class="chip">Graph API consumers</div><div class="chip">Ads / Payments</div><div class="chip">APNs / FCM [A]</div></div></div>
+  </div>
+  <h3>Request life cycle · 8 steps</h3>
+  <div class="flow">
+    <div class="step"><i>1</i>Client sends an HTTPS request.</div>
+    <div class="step"><i>2</i>Edge handles TLS; CDN serves static media.</div>
+    <div class="step"><i>3</i>Load balancer selects an application replica.</div>
+    <div class="step"><i>4</i>Django checks the cache for requested data.</div>
+    <div class="step"><i>5</i>On miss, read data stores and populate cache.</div>
+    <div class="step"><i>6</i>ML ranks candidate posts for the feed.</div>
+    <div class="step async"><i>7</i>Heavy tasks enter a queue for workers.</div>
+    <div class="step"><i>8</i>Return feed; client loads media through CDN.</div>
+  </div>
+  <p class="legend">Solid = synchronous; dashed = async job. <span class="tag V">V</span> documented · H historical · <span class="tag A">A</span> inferred/unconfirmed.</p>
+  <p class="src">Simplified architecture derived from public Instagram/Meta engineering posts. Exact routing and modern component mix are illustrative. Sources: USENIX (Cross Atlantic: Scaling Instagram Infrastructure, 2018); Instagram Engineering (Instagration); Meta Engineering.</p>
+</div></section>
+
+<section id="s8"><div class="wrap">
+  <div class="num">08 · DEVOPS</div>
+  <h2>Cloud Computing and DevOps</h2>
+  <p class="sub">Small, frequent deployments reduce risk through automated tests, canaries and rapid rollback.</p>
+  <h3>Continuous deployment · 7 stages</h3>
+  <div class="flow">
+    <div class="step"><i>1</i><b>Commit</b><small>Small code change</small></div>
+    <div class="step"><i>2</i><b>Peer review</b><small>Review and approve</small></div>
+    <div class="step"><i>3</i><b>Build + tests</b><small>Automated checks</small></div>
+    <div class="step"><i>4</i><b>Canary</b><small>Limited server set</small></div>
+    <div class="step"><i>5</i><b>Gradual rollout</b><small>Expand safely</small></div>
+    <div class="step"><i>6</i><b>Monitor</b><small>Metrics and alerts</small></div>
+    <div class="step async"><i>7</i><b>Rollback</b><small>If regression occurs</small></div>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><div class="stat">30–50 / day</div>Backend deployments reported by Instagram (2016) <span class="tag V">V/H</span></div>
+    <div class="card"><h4>Feature flag</h4><p>Decouple deployment from release <span class="tag mix">M</span></p></div>
+  </div>
+  <h3>Instagram / Meta practice vs typical startup</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>Instagram / Meta</th><th>Typical startup equivalent</th></tr></thead><tbody>
+    <tr><td>Cloud</td><td>AWS early; migrated to Meta private data centres [V/H]</td><td>AWS / Azure / Google Cloud</td></tr>
+    <tr><td>Version control</td><td>Large monorepo; Sapling source control [M]</td><td>Git + GitHub</td></tr>
+    <tr><td>Containers</td><td>Twine: internal cluster and container management [M]</td><td>Docker + Kubernetes</td></tr>
+    <tr><td>CI/CD</td><td>Continuous deployment; 30–50 backend pushes/day (2016) [V/H]</td><td>GitHub Actions / Jenkins</td></tr>
+    <tr><td>Release safety</td><td>Canaries, fast rollback [V/H]; gates and A/B tests [M]</td><td>Blue-green or canary on Kubernetes</td></tr>
+    <tr><td>Monitoring</td><td>Real-time metrics, logs and alerting [M]</td><td>Prometheus, Grafana, Sentry</td></tr>
+  </tbody></table></div>
+  <p class="legend">Small deployments make regressions easier to isolate and roll back. V = verified; H = historical; M = Meta-wide.</p>
+  <p class="src">Sources: Instagram Engineering (Web Service Efficiency, 2016); SREcon 2016; Meta Engineering (Sapling, Twine, Rapid Release); OSDI 2023 (Conveyor).</p>
+</div></section>
+
+<section id="s9"><div class="wrap">
+  <div class="num">09 · AI</div>
+  <h2>AI Integration</h2>
+  <p class="sub">Recommendation is a multi-stage ML pipeline: retrieve thousands of candidates, then rank a much smaller set.</p>
+  <h3>Explore recommendation · ranking funnel <span class="tag V">V</span></h3>
+  <div class="funnel">
+    <div class="f" style="--w:100%;--c:#4f5bd5"><b>1 · Available content</b><small>Billions of media items across the platform</small></div>
+    <div class="f" style="--w:88%;--c:#962fbf"><b>2 · Candidate retrieval</b><small>Embeddings + two-tower networks + nearest-neighbour search</small></div>
+    <div class="f" style="--w:76%;--c:#c0289a"><b>3 · First-stage ranking</b><small>Lightweight ranker: thousands → top ~100 (2023)</small></div>
+    <div class="f" style="--w:64%;--c:#d62976"><b>4 · Second-stage ranking</b><small>Multi-task neural network predicts click, like, etc.</small></div>
+    <div class="f" style="--w:52%;--c:#fa7e1e"><b>5 · Value scoring + reranking</b><small>Integrity filters and diversity rules</small></div>
+  </div>
+  <p class="callout"><b>Feedback loop:</b> User engagement (clicks, likes, saves) → feedback signals → training data → model updates.<br><small>2019 Explore example: 500 → 150 → 50 → 25 posts. Counts are historical, not fixed current limits.</small></p>
+  <h3>AI use cases across Instagram</h3>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h4>Personalisation <span class="tag V">V</span></h4><p>Past interactions, follows and time spent help personalise content across Feed, Reels and Explore.</p></div>
+    <div class="card"><div class="n">02</div><h4>Integrity / moderation <span class="tag V">V</span></h4><p>AI helps flag spam, nudity, hateful content and other policy violations; misinformation tools support integrity review.</p></div>
+    <div class="card"><div class="n">03</div><h4>Computer vision <span class="tag V">V</span></h4><p>Object recognition generates automatic alt text, making photos more accessible to screen-reader users.</p></div>
+    <div class="card"><div class="n">04</div><h4>Generative AI and ads <span class="tag V">V</span></h4><p>Meta AI assistant (Llama family), AI stickers and editing; ML models predict ad engagement and conversions.</p></div>
+  </div>
+  <p class="src">Public Explore pipeline; exact production model architectures and weights are not disclosed. Sources: Meta AI (Explore, 2019); Engineering at Meta (Explore, 2023; 1,000 models, 2025); Meta Newsroom; Meta Ads engineering (2026).</p>
+</div></section>
+
+<section id="s10"><div class="wrap">
+  <div class="num">10 · SECURITY</div>
+  <h2>Security and Privacy</h2>
+  <p class="sub">Security is layered: transport, application, account, data and process controls.</p>
+  <h3>Defence in depth</h3>
+  <div class="layers">
+    <div><span>05</span><b>Process</b> Pysa, bug bounty [V]; audits [A]</div>
+    <div><span>04</span><b>Data</b> Access controls; encryption at rest [A]</div>
+    <div><span>03</span><b>Account</b> 2FA, login alerts [V]; password hashing [A]</div>
+    <div><span>02</span><b>Application</b> Django CSRF, escaping, ORM [F]</div>
+    <div><span>01</span><b>Network</b> HTTPS/TLS [V]; DDoS defence [A]</div>
+  </div>
+  <p class="src">Each layer reduces risk if another fails.</p>
+  <h3>Common threats · mitigations</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Threat</th><th>Mitigation / control</th><th>Status</th></tr></thead><tbody>
+    <tr><td>Eavesdropping / MITM</td><td>HTTPS/TLS protects traffic in transit</td><td><span class="tag V">V</span></td></tr>
+    <tr><td>CSRF</td><td>Django CSRF tokens; validate requests</td><td><span class="tag mix">F</span></td></tr>
+    <tr><td>XSS</td><td>Template auto-escaping; CSP [A]</td><td><span class="tag mix">F / A</span></td></tr>
+    <tr><td>SQL injection</td><td>ORM parameterised queries</td><td><span class="tag mix">F</span></td></tr>
+    <tr><td>Credential stuffing</td><td>Login challenges and 2FA; rate limits [A]</td><td><span class="tag mix">V / A</span></td></tr>
+    <tr><td>Account takeover</td><td>SMS / authenticator 2FA; new-device alerts</td><td><span class="tag V">V</span></td></tr>
+    <tr><td>Insecure code</td><td>Pysa taint analysis; Meta Bug Bounty</td><td><span class="tag V">V</span></td></tr>
+    <tr><td>Message privacy</td><td>Optional DM E2EE ended 8 May 2026</td><td><span class="tag bad">V · ended</span></td></tr>
+  </tbody></table></div>
+  <h3>Privacy controls · user choice and data rights</h3>
+  <div class="srv"><div class="chip">Private accounts</div><div class="chip">Close Friends</div><div class="chip">Teen Accounts</div><div class="chip">Download your data</div><div class="chip">GDPR / India DPDP*</div></div>
+  <p class="legend"><span class="tag V">V</span> publicly documented · <span class="tag mix">F</span> Django framework capability, not confirmed Instagram configuration · <span class="tag A">A</span> assumed · *Regulatory obligations, not a compliance finding.</p>
+  <p class="src">Sources: Instagram Help Centre; Meta Security Checkup and Bug Bounty; Django security docs; Meta Pysa (2020); HK privacy regulator (May 2026).</p>
+</div></section>
+
+<section id="s11"><div class="wrap">
+  <div class="num">11 · RELIABILITY</div>
+  <h2>Testing, Maintenance, Performance and Scalability</h2>
+  <p class="sub">Small deployments, tooling and horizontal scaling improve reliability and speed.</p>
+  <div class="cols">
+    <div><h3>Testing and maintenance</h3><ul class="list">
+      <li><b>01 Automated testing</b> <span class="tag V">V/H</span><br>Review + pre/post-landing tests; unit, integration, regression coverage varies.</li>
+      <li><b>02 Static typing</b> <span class="tag V">V</span><br>Pyre detects Python type errors before execution.</li>
+      <li><b>03 Canary releases</b> <span class="tag V">V/H</span><br>Limited production traffic; rapid rollback if needed.</li>
+      <li><b>04 A/B experiments</b> <span class="tag V">V</span><br>Measure feature and ranking variants.</li>
+      <li><b>05 Operational monitoring</b> <span class="tag mix">M</span><br>Crash reports, logs, dashboards, on-call alerts.</li>
+      <li><b>06 Automated refactoring</b> <span class="tag V">V</span><br>LibCST codemods: systematic, reviewable code-wide edits.</li>
+    </ul><p class="src">Small changes make regressions easier to isolate and fix.</p></div>
+    <div><h3>Performance and scalability</h3><ul class="list">
+      <li><b>Horizontal scaling</b> <span class="tag V">V/H</span><br>App replicas behind load balancers; stateless pattern [A].</li>
+      <li><b>Cache-first reads</b> <span class="tag V">V/H</span><br>Memcached/Redis reduce database reads.</li>
+      <li><b>Database scaling</b> <span class="tag V">V/H</span><br>PostgreSQL shards and read replicas distribute storage/reads.</li>
+      <li><b>Media delivery</b> <span class="tag V">V</span><br>CDN relays + edge caching reduce distance and origin load.</li>
+      <li><b>Runtime efficiency</b> <span class="tag V">V/H</span><br>GC tuning and Cinder improve efficiency.</li>
+    </ul></div>
+  </div>
+  <h3>Add servers to add capacity — interactive model</h3>
+  <div class="card">
+    <label>App servers: <b id="nv">4</b> <input id="rng" type="range" min="1" max="12" value="4"></label>
+    <div class="srv" style="margin-top:14px"><div class="chip" style="background:#fdeef5">👥 Users</div><span>→</span><div id="servers" class="srv"></div></div>
+    <p class="src" id="cap">Relative capacity: 4×. Exact concurrent-user capacity: not disclosed.</p>
+  </div>
+  <p class="legend">[V] documented · [H] historical · [M] Meta-wide practice · [A] illustrative assumption</p>
+  <p class="src">Sources: Instagram Engineering (2011–2017); Meta Engineering (2017, 2022); USENIX (2016); Instagram LibCST.</p>
+</div></section>
+
+<section id="s12"><div class="wrap">
+  <div class="num">12 · BUSINESS</div>
+  <h2>Payment Processing and Business Model</h2>
+  <p class="sub">Free to use; advertising is the main monetisation engine, alongside paid services.</p>
+  <h3>Revenue and monetisation</h3>
+  <div class="grid">
+    <div class="card"><div class="n">01 · PRIMARY</div><h4>Advertising <span class="tag V">V</span></h4><p>Feed, Stories, Reels and Explore ads. Meta Ads Manager uses auctions; CPM, CPC and CPA measure cost.</p></div>
+    <div class="card"><div class="n">02</div><h4>Meta Verified <span class="tag V">V</span></h4><p>Recurring subscription for verification, account protection and support.</p></div>
+    <div class="card"><div class="n">03</div><h4>Creator monetisation <span class="tag V">V</span></h4><p>Gifts, subscriptions and historical bonus programmes; eligibility varies.</p></div>
+    <div class="card"><div class="n">04</div><h4>Branded content <span class="tag V">V</span></h4><p>Paid brand–creator partnerships and partnership ads. Not all earnings go to Meta.</p></div>
+    <div class="card"><div class="n">05</div><h4>Shopping and commerce <span class="tag V">V</span></h4><p>Product tags and catalogues support discovery; Shops checkout takes place on merchant websites.</p></div>
+  </div>
+  <div class="callout">Meta reports advertising as its largest revenue source. Instagram’s separate revenue split is not disclosed.</div>
+  <h3>Illustrative billing and settlement flow <span class="tag A">A</span></h3>
+  <div class="flow">
+    <div class="step"><i>1</i>Advertiser / user</div><div class="step"><i>2</i>Payment provider</div><div class="step"><i>3</i>Authorisation</div>
+    <div class="step"><i>4</i>Transaction record</div><div class="step"><i>5</i>Invoice / receipt</div><div class="step async"><i>6</i>Refund / chargeback</div>
+    <div class="step"><i>7</i>Ad delivery / billing</div><div class="step"><i>8</i>Creator payout*</div>
+  </div>
+  <p class="src">*Creator payouts are separate from ad billing. Prepaid and postpaid ad accounts have different payment timing.</p>
+  <h3>Payment options and security</h3>
+  <ul class="list">
+    <li>India: eligible INR accounts may use cards, UPI or net banking; options depend on account setup. <span class="tag">R</span></li>
+    <li>Card tokenisation and PCI-DSS-style controls are illustrative; exact internal controls are unconfirmed. <span class="tag A">A</span></li>
+  </ul>
+  <p class="legend"><span class="tag V">V</span> publicly documented · <span class="tag">R</span> reported in secondary sources · <span class="tag A">A</span> illustrative assumption</p>
+  <p class="src">Sources: Meta Business Help Centre; Instagram Help Centre; Meta Investor Relations (Q3 2026); Meta Newsroom.</p>
+</div></section>
+
+<section id="s13"><div class="wrap">
+  <div class="num">13 · MARKET</div>
+  <h2>Competitor Analysis</h2>
+  <p class="sub">Instagram combines visual formats; competitors differentiate through specialised experiences.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Criteria</th><th>Instagram</th><th>TikTok</th><th>Snapchat</th><th>YouTube Shorts</th><th>X</th></tr></thead><tbody>
+    <tr><td>Primary format</td><td colspan="5">Short video (competitors listed); see original slide for per-platform detail</td></tr>
+    <tr><td>Audience (monthly)</td><td colspan="5">Compared per platform in the original deck (*X + Grok combined; not X alone)</td></tr>
+    <tr><td>Recommendation</td><td colspan="5">Qualitative product-feature rating (1–5), not measured performance</td></tr>
+    <tr><td>Messaging</td><td colspan="5">Qualitative rating; TikTok noted as “less chat-centric”</td></tr>
+    <tr><td>Commerce</td><td>Product tags</td><td>TikTok Shop</td><td colspan="3">Limited commerce (others)</td></tr>
+    <tr><td>Creator monetisation</td><td colspan="5">Qualitative rating</td></tr>
+    <tr><td>Backend (public)</td><td colspan="5">Not fully public for most competitors</td></tr>
+    <tr><td>Key challenge</td><td colspan="5">Smaller reach (some platforms); less chat-centric (others)</td></tr>
+  </tbody></table></div>
+  <div class="callout"><b>Takeaway:</b> Feed, Reels, Stories, DMs and commerce coexist on Meta’s advertising infrastructure.</div>
+  <p class="src">Note: the original slide’s rating dots and several cell values are graphics and could not be extracted as text; this table summarises the text that was recoverable. Sources: Meta announcement; TikTok Newsroom; Snap Q3 2026 10-Q; Alphabet Q2 2023 call; SpaceX 2026 SEC filing; product help centres.</p>
+</div></section>
+
+<section id="s14"><div class="wrap">
+  <div class="num">14 · OUTLOOK</div>
+  <h2>Advantages, Limitations and Future Enhancements</h2>
+  <p class="sub">Network effects and AI create value; privacy, wellbeing and trust demand engineering improvements.</p>
+  <div class="cols">
+    <div><h3>Advantages</h3><ul class="list pro">
+      <li>Network effects and global reach</li><li>Rich media formats and creator tools</li><li>AI-driven personalised discovery</li><li>Integrated advertising and commerce</li><li>Mature engineering and scalable infrastructure</li></ul></div>
+    <div><h3>Limitations</h3><ul class="list con">
+      <li>Data collection and privacy concerns</li><li>Opaque ranking and wellbeing risks</li><li>High infrastructure and energy demands</li><li>Spam, deepfakes and large-scale moderation</li><li>Meta ecosystem dependence; monolith complexity</li></ul></div>
+  </div>
+  <h3>Proposed enhancements <small style="text-transform:none;letter-spacing:0;color:var(--mute)">— author proposals / extensions, not confirmed implementations</small></h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Enhancement</th><th>Enabling technology</th><th>Problem addressed</th><th>Feasibility*</th></tr></thead><tbody>
+    <tr><td>Richer AI-content provenance</td><td>C2PA signed metadata + watermark detection</td><td>Deepfakes; transparency of content origin</td><td><span class="tag V">High</span></td></tr>
+    <tr><td>On-device personalisation</td><td>Federated learning; on-device ML models</td><td>Reduce personal data leaving the phone</td><td><span class="tag A">Medium</span></td></tr>
+    <tr><td>Wellbeing-aware ranking</td><td>Multi-objective ranking + usage-limit signals</td><td>Overuse risks and teen safety</td><td><span class="tag V">High</span></td></tr>
+    <tr><td>3D / AR Reels</td><td>WebXR, depth capture, smart-glasses SDK</td><td>More immersive content formats</td><td><span class="tag A">Medium</span></td></tr>
+    <tr><td>Portable creator identity</td><td>Open protocols + verifiable credentials</td><td>Audience lock-in across platforms</td><td><span class="tag bad">Low</span></td></tr>
+  </tbody></table></div>
+  <p class="src">*Feasibility is a qualitative author estimate. Provenance and wellbeing proposals extend existing Instagram controls. Sources: C2PA technical specification; Meta AI-content labelling, Teen Accounts, data portability and Wearables SDK announcements.</p>
+</div></section>
+
+<section id="s15"><div class="wrap">
+  <div class="num">15 · REFERENCES</div>
+  <h2>References</h2>
+  <p class="sub">Primary engineering publications, official documentation and financial reports.</p>
+  <ol class="refs">
+    <li>Instagram Engineering. (2011, December 2). What powers Instagram: Hundreds of instances, dozens of technologies.<small>Original engineering article • Accessed: 10 Dec 2026</small></li>
+    <li>Instagram Engineering. (2012, December 30). Sharding &amp; IDs at Instagram.<small>Engineering article (republished) • Accessed: 10 Dec 2026</small></li>
+    <li>Instagram Engineering. (2011, November 1). Storing hundreds of millions of simple key-value pairs in Redis.<small>Original engineering article • Accessed: 10 Dec 2026</small></li>
+    <li>Instagram Engineering. (2017, January 17). Dismissing Python garbage collection at Instagram.<small>Original engineering article • Accessed: 10 Dec 2026</small></li>
+    <li>Instagram Engineering. (2016). Continuous deployment at Instagram.<small>Original (blocked) | Archive | SREcon talk • Accessed: 10 Dec 2026*</small></li>
+    <li>Engineering at Meta. (2020, 2022, 2025). Pysa, Cinder JIT and Pyre/Pyrefly engineering articles.<small>Pysa | Cinder | Pyre/Pyrefly • Accessed: 10 Dec 2026</small></li>
+    <li>Meta AI &amp; Engineering at Meta. (2019, 2023). Powered by AI: Instagram’s Explore recommender system; Scaling Explore.<small>2019 article | 2023 article • Accessed: 10 Dec 2026</small></li>
+    <li>Meta for Developers. (n.d.). Instagram Platform documentation.<small>Official API documentation • Accessed: 10 Dec 2026</small></li>
+    <li>Instagram. (n.d.); Meta. (2025, August 6). Instagram Help Centre; New Instagram features to help you connect.<small>Help Centre (blocked) | Official product article • Accessed: 10 Dec 2026*</small></li>
+    <li>Meta Platforms, Inc. (2026, January 28). Meta reports fourth quarter and full year 2025 results.<small>Investor Relations report • Accessed: 10 Dec 2026</small></li>
+    <li>Engineering at Meta. (2025, February 13). Looking back at our Bug Bounty program in 2024.<small>Official program article • Accessed: 10 Dec 2026</small></li>
+    <li>Django Software Foundation. (n.d.). Security in Django (version 5.2).<small>Official security documentation • Accessed: 10 Dec 2026</small></li>
+  </ol>
+  <p class="legend">* Original page access attempted; accessible archive or official supporting source linked.<br><b>Evidence legend:</b> [V] Verified = documented in cited sources. [A] Assumed = inferred from industry practice, not confirmed by Instagram. All case-study explanations are written in the author’s own words.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><h2>Thank you. Questions?</h2>instagram_case_study · Web Technology · Group 11 · TYCS-G · 2026–27</div></footer>
+
+<script>
+const stack=[
+["Backend","Python, Django; PHP + GraphQL federation","Requests and business logic","2019–26; transition","V"],
+["Runtime","Cinder / CinderX; Cython","JIT / compiled acceleration","CinderX; Cython historical","V"],
+["Static analysis","Pyre, Pysa, LibCST","Type checks, taint analysis, refactoring","Instagram / Meta","V"],
+["Web client","React; service workers; Relay / GraphQL","Interactive UI; data fetching","Relay use unconfirmed","V/A"],
+["Android","Java / Kotlin; Jetpack Compose; Fresco","Native UI; image loading","Fresco: Meta-wide","V/M"],
+["iOS","Objective-C / Swift; IGListKit","Native UI; feed lists","IGListKit verified; Swift mix unclear","V/A"],
+["Data","PostgreSQL, Cassandra, Redis, Memcached","Persistence and caching","Historical stack","V"],
+["Async / RPC","Celery; Apache Thrift","Background jobs; RPC","Historical / exact mix unclear","V/A"],
+["ML","PyTorch; FAISS","Training; similarity retrieval","Meta / Explore docs","V/M"],
+["Dev tools","Monorepo, code review, Buck","Builds, collaboration, quality gates","Instagram use uncertain","A"]];
+document.getElementById('stack').innerHTML=stack.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="tag ${r[4]=='V'?'V':r[4]=='A'?'A':'mix'}">${r[4]}</span></td></tr>`).join('');
+const rng=document.getElementById('rng');
+function draw(){const n=+rng.value;document.getElementById('nv').textContent=n;
+ document.getElementById('servers').innerHTML=Array.from({length:n},(_,i)=>`<div class="chip">App ${i+1}</div>`).join('');
+ document.getElementById('cap').textContent=`Relative capacity: ${n}×. Exact concurrent-user capacity: not disclosed.`}
+rng.oninput=draw;draw();
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)k=i});links.forEach((a,i)=>a.classList.toggle('on',i==k))},{passive:true});
+
+/* reveal on scroll */
+const sel='h2,.sub,h3,.card,.tbl,.callout,.step,.chip,.list li,.layers div,.refs li,.lane,.arch .row,.legend,.src,.rq,.timeline,.bits,.funnel';
+const els=[...document.querySelectorAll('main '+sel.split(',').join(',main '))].filter(e=>!e.closest('.funnel')||e.matches('.funnel')).filter(e=>!e.closest('.bits')||e.matches('.bits')).filter(e=>!e.closest('.timeline')||e.matches('.timeline'));
+els.forEach(e=>{const sib=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',Math.min(sib,8)*.07+'s');if(!e.matches('.timeline,.bits,.funnel'))e.classList.add('rv')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting||x.boundingClientRect.top<0){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});
+document.querySelectorAll('.rv,.timeline,.bits,.funnel').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>document.querySelectorAll('.rv:not(.in),.funnel:not(.in),.bits:not(.in),.timeline:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.95)e.classList.add('in')}),{passive:true});
+/* progress bar */
+const pr=document.getElementById('prog');
+addEventListener('scroll',()=>{pr.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
+/* particle network background */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const c=document.getElementById('pts'),x=c.getContext('2d');let W,H,P=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.round(W*H/22000)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.5+Math.random()*2}))}
+size();addEventListener('resize',size);
+const cols=['#d62976','#962fbf','#fa7e1e','#4f5bd5'];
+(function t(){x.clearRect(0,0,W,H);
+ P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  x.fillStyle=cols[i%4];x.globalAlpha=.55;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+  for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.globalAlpha=(1-d/120)*.22;x.strokeStyle=cols[i%4];x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+ requestAnimationFrame(t)})()})();
+</script>
+</body>
+</html>
