@@ -132,6 +132,94 @@ nav b{display:inline-block;animation:pulse 3s ease-in-out infinite}
 .timeline.in>div{background-size:100% 3px}
 nav a.on{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.rv,.funnel .f,.bits div{opacity:1!important;transform:none!important}#pts{display:none}}
+
+/* ---------- phone demo ---------- */
+.demo{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center;margin:8px 0 44px}
+.phone{width:310px;height:630px;border-radius:44px;background:#0d0d12;padding:12px;box-shadow:0 30px 70px rgba(150,47,191,.30),0 0 0 2px #2c2c38 inset;position:relative;margin:auto}
+.phone:before{content:"";position:absolute;top:20px;left:50%;width:84px;height:22px;margin-left:-42px;background:#000;border-radius:14px;z-index:30}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;color:#111;font-size:13px}
+.scr{position:absolute;inset:0;padding:54px 18px 20px;opacity:0;transform:translateX(40px);transition:opacity .4s,transform .4s;pointer-events:none;display:flex;flex-direction:column}
+.scr.on{opacity:1;transform:none}
+.scr .lg{font:italic 700 34px/1 Georgia,serif;text-align:center;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;margin:34px 0 26px}
+.fld{border:1px solid #dbdbdb;background:#fafafa;border-radius:8px;padding:11px 12px;margin-bottom:10px;font-size:13px;white-space:nowrap;overflow:hidden}
+.fld .t{display:inline-block;overflow:hidden;vertical-align:bottom;width:0;white-space:nowrap}
+.scr.run .fld .t{animation:type var(--tt,1s) steps(var(--n,10),end) var(--td,.3s) forwards}
+@keyframes type{to{width:var(--w,9ch)}}
+.btn{background:#0095f6;color:#fff;border-radius:8px;text-align:center;padding:10px;font-weight:700;margin-top:6px;transition:transform .15s,background .3s}
+.scr.run .btn.tap{animation:tap .4s 1.9s both}
+@keyframes tap{40%{transform:scale(.94);background:#0070c0}}
+.spin{width:54px;height:54px;border:5px solid #eee;border-top-color:#d62976;border-radius:50%;margin:110px auto 18px;animation:rot .8s linear infinite}
+.scr.run .spin{animation:rot .8s linear infinite,gone .3s 1.7s forwards}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes gone{to{opacity:0;transform:scale(.4)}}
+.chk{position:absolute;left:50%;top:112px;margin-left:-27px;width:54px;height:54px;border-radius:50%;background:#3ecf8e;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;transform:scale(0)}
+.scr.run .chk{animation:pop .5s 1.8s cubic-bezier(.3,1.8,.5,1) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.cen{text-align:center}.cen b{display:block;font-size:15px}.cen span{color:#777;font-size:12px}
+.fade2{opacity:0}.scr.run .fade2{animation:fin .5s 2s forwards}@keyframes fin{to{opacity:1}}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0}
+.av{width:42px;height:42px;border-radius:50%;flex:none;background:var(--g);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.row .nm{flex:1;line-height:1.2}.row small{color:#777;display:block;font-size:11px}
+.fol{background:#0095f6;color:#fff;border-radius:7px;padding:6px 14px;font-weight:700;font-size:12px;position:relative;min-width:84px;text-align:center;height:28px;overflow:hidden}
+.fol span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.fol .b{background:#efefef;color:#111;opacity:0}
+.scr.run .fol .b{animation:fin .01s var(--fd) forwards}.scr.run .fol .a{animation:out .01s var(--fd) forwards}
+@keyframes out{to{opacity:0}}
+.hdr{display:flex;align-items:center;gap:14px;margin-bottom:12px}.hdr .av{width:64px;height:64px;font-size:22px}
+.stats{display:flex;gap:16px;text-align:center;font-size:11px}.stats b{display:block;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:6px}
+.grid3 i{aspect-ratio:1;background:var(--c);border-radius:3px;display:block;position:relative;transition:box-shadow .3s}
+.grid3 i.sel{box-shadow:0 0 0 3px #0095f6;z-index:2}
+.scr.run .grid3 i.pick{animation:pick .4s 1s forwards}
+@keyframes pick{to{box-shadow:0 0 0 3px #0095f6;transform:scale(.94)}}
+.bar{height:8px;background:#eee;border-radius:9px;overflow:hidden;margin:14px 0 6px}.bar u{display:block;height:100%;width:0;background:var(--g)}
+.scr.run .bar u{animation:fillb 1.6s 1.4s ease forwards}@keyframes fillb{to{width:100%}}
+.cap{border:1px solid #dbdbdb;border-radius:8px;padding:8px 10px;color:#777;margin-top:10px}
+.pre{width:100%;aspect-ratio:1/.85;border-radius:10px;background:linear-gradient(160deg,#feda75,#fa7e1e 40%,#d62976 70%,#4f5bd5);margin:8px 0;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;font-size:12px}
+.tl{display:grid;gap:9px;margin-top:6px}
+.job{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:#f6f6fa;opacity:0;transform:translateY(14px);border:1px solid transparent}
+.job b{display:block;font-size:12.5px}.job small{color:#777;font-size:11px}
+.job .ic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#e6e6ee;font-size:13px;position:relative}
+.job.as{border:1px dashed #fa7e1e;background:#fff7ef}
+.scr.run .job{animation:up .5s var(--d) forwards}@keyframes up{to{opacity:1;transform:none}}
+.job .ic i{position:absolute;inset:-3px;border:3px solid transparent;border-top-color:#fa7e1e;border-radius:50%;animation:rot .7s linear infinite;animation-delay:0s}
+.scr.run .job .ic i{animation:rot .7s linear infinite,gone .2s var(--e) forwards}
+.job .ic em{font-style:normal;opacity:0}.scr.run .job .ic em{animation:fin .3s var(--e) forwards}
+.job .ic{transition:background .3s}.scr.run .job .ic{animation:okbg .01s var(--e) forwards}@keyframes okbg{to{background:#cdf3e2}}
+.post{border-radius:12px;overflow:hidden;border:1px solid #efefef;margin-top:6px;opacity:0;transform:translateY(40px)}
+.scr.run .post{animation:up .6s .2s forwards}
+.post .ph{aspect-ratio:1/.9;background:linear-gradient(160deg,#feda75,#fa7e1e 40%,#d62976 70%,#4f5bd5);position:relative;display:flex;align-items:center;justify-content:center}
+.post .acts{display:flex;gap:14px;padding:8px 10px;font-size:20px;align-items:center}.post .acts .sv{margin-left:auto}
+.post p{margin:0;padding:0 10px 10px;font-size:12px}
+.hrt{position:absolute;font-size:80px;color:#fff;opacity:0;transform:scale(0);text-shadow:0 4px 20px rgba(0,0,0,.3)}
+.scr.run .hrt{animation:dbl 1s 1.3s forwards}@keyframes dbl{30%{opacity:1;transform:scale(1.2)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+.lk{transition:transform .2s}.scr.run .lk{animation:lkp .5s 1.4s both}@keyframes lkp{50%{transform:scale(1.5)}}
+.scr.liked .lk{color:#ed4956}
+.scr.run .cm{animation:lkp .5s 2.2s both}.scr.run .sv{animation:lkp .5s 3s both}
+.scr.saved .sv{color:#111}
+.bub{position:absolute;left:18px;right:18px;bottom:24px;background:#f2f2f6;border-radius:14px;padding:10px 12px;opacity:0;transform:translateY(20px)}
+.scr.run .bub{animation:up .5s 2.3s forwards}
+.rank{font-size:11px;color:#d62976;font-weight:700;letter-spacing:.06em;margin:2px 0}
+.notif{position:absolute;left:10px;right:10px;top:46px;background:rgba(30,30,40,.92);color:#fff;border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center;transform:translateY(-130px);z-index:5}
+.scr.run .notif{animation:drop .6s .3s cubic-bezier(.2,1.2,.4,1) forwards}@keyframes drop{to{transform:none}}
+.notif small{opacity:.7;display:block;font-size:11px}
+.wall{flex:1;background:linear-gradient(160deg,#2b1055,#7597de);margin:-54px -18px -20px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px;color:#fff;font-size:44px;font-weight:200;position:absolute;inset:0;padding-top:0}
+.tab{position:absolute;bottom:0;left:0;right:0;height:44px;border-top:1px solid #eee;background:#fff;display:flex;justify-content:space-around;align-items:center;font-size:18px;z-index:6;opacity:.0;transition:opacity .4s}
+.screen.tabs .tab{opacity:1}
+.finger{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(214,41,118,.35);border:2px solid rgba(214,41,118,.8);z-index:40;pointer-events:none;opacity:0;transition:left .6s ease,top .6s ease,opacity .2s,transform .15s;margin:-17px 0 0 -17px}
+.finger.on{opacity:1}.finger.press{transform:scale(.7)}
+.side .list{margin:0}
+.sl{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.sl li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:all .3s;opacity:.6}
+.sl li b{width:26px;height:26px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.sl li small{margin-left:auto;font-size:10.5px;letter-spacing:.1em;color:var(--mute)}
+.sl li.act{opacity:1;border-color:var(--pink);box-shadow:0 8px 24px rgba(214,41,118,.18);transform:translateX(8px)}
+.sl li.act b{background:var(--g);color:#fff}
+.sl li.done{opacity:.85}.sl li.done b{background:#dcf5ea;color:var(--ok)}
+.ctl{display:flex;gap:10px;margin-top:14px;align-items:center;color:var(--mute);font-size:13px}
+.ctl button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 16px;cursor:pointer;font:inherit;color:var(--text)}
+.ctl button:hover{border-color:var(--pink)}
+.step.hl{border-color:var(--pink)!important;box-shadow:0 0 0 4px rgba(214,41,118,.18),0 10px 24px rgba(214,41,118,.2);transform:scale(1.04)!important;background:#fff0f6}
+@media(max-width:820px){.demo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -187,6 +275,62 @@ nav a.on{background:var(--g);-webkit-background-clip:text;background-clip:text;c
   <div class="num">02 · WORKFLOW</div>
   <h2>Post life cycle — three-lane workflow</h2>
   <p class="sub">Illustrative architecture. Dashed outlines mark asynchronous jobs.</p>
+  
+  <div class="demo">
+    <div class="phone"><div class="screen" id="scr">
+      <div class="finger" id="fg"></div>
+      <!-- 1 login -->
+      <div class="scr" data-s="1"><div class="lg">Instagram</div>
+        <div class="fld"><span class="t" style="--n:8;--w:8ch;--tt:.8s">ishika_m</span></div>
+        <div class="fld"><span class="t" style="--n:8;--w:8ch;--tt:.8s;--td:1s">••••••••</span></div>
+        <div class="btn tap">Log in</div>
+        <div class="cen" style="margin-top:24px;color:#777;font-size:12px">New here? <b style="display:inline;color:#0095f6">Sign up</b></div></div>
+      <!-- 2 auth -->
+      <div class="scr" data-s="2"><div class="spin"></div><div class="chk">✓</div>
+        <div class="cen"><b>Authenticating…</b><span>Verifying credentials &amp; session token</span></div>
+        <div class="cen fade2" style="margin-top:80px"><b>Welcome back, ishika_m 👋</b><span>Backend issued a session</span></div></div>
+      <!-- 3 profile -->
+      <div class="scr" data-s="3"><div class="hdr"><div class="av">IM</div><div class="stats"><div><b>0</b>posts</div><div><b>0</b>followers</div><div><b>3</b>following</div></div></div>
+        <b>Create your profile</b><div style="color:#777;font-size:12px;margin-bottom:8px">Follow accounts to build your feed</div>
+        <div class="row"><div class="av" style="background:#4f5bd5">KH</div><div class="nm">krish_h<small>Suggested for you</small></div><div class="fol" style="--fd:1s"><span class="a">Follow</span><span class="b">Following</span></div></div>
+        <div class="row"><div class="av" style="background:#fa7e1e">CK</div><div class="nm">chiranjilal_k<small>Suggested for you</small></div><div class="fol" style="--fd:1.7s"><span class="a">Follow</span><span class="b">Following</span></div></div>
+        <div class="row"><div class="av" style="background:#962fbf">DM</div><div class="nm">dhruv_m<small>Suggested for you</small></div><div class="fol" style="--fd:2.4s"><span class="a">Follow</span><span class="b">Following</span></div></div></div>
+      <!-- 4 upload -->
+      <div class="scr" data-s="4"><b style="font-size:15px">New post</b>
+        <div class="pre">Beach sunset</div>
+        <div class="grid3"><i style="--c:#feda75"></i><i class="pick" style="--c:linear-gradient(160deg,#feda75,#d62976,#4f5bd5)"></i><i style="--c:#8fd3f4"></i><i style="--c:#c3a6ff"></i><i style="--c:#ffb199"></i><i style="--c:#84fab0"></i></div>
+        <div class="cap">Write a caption…</div>
+        <div class="bar"><u></u></div><div style="font-size:11px;color:#777">Compressing on your phone, then uploading…</div>
+        <div class="btn" style="margin-top:auto">Share</div></div>
+      <!-- 5-7 backend -->
+      <div class="scr" data-s="5"><b style="font-size:15px;margin-bottom:6px">Behind the scenes ⚙️</b>
+        <div class="tl">
+          <div class="job" style="--d:.2s;--e:.9s"><div class="ic"><i></i><em>✓</em></div><div><b>Metadata stored</b><small>Backend returns media ID #8271…</small></div></div>
+          <div class="job as" style="--d:1.2s;--e:2.6s"><div class="ic"><i></i><em>✓</em></div><div><b>Transcode &amp; thumbnails</b><small>Async job · background worker</small></div></div>
+          <div class="job as" style="--d:2.4s;--e:3.6s"><div class="ic"><i></i><em>✓</em></div><div><b>Blob storage → CDN</b><small>Async job · edge caches warmed</small></div></div>
+        </div><div class="cen" style="margin-top:auto;color:#777;font-size:12px">You already see “Posted” — heavy work runs in the background.</div></div>
+      <!-- 8 feed -->
+      <div class="scr" data-s="8"><div style="font:italic 700 22px Georgia,serif;margin-bottom:6px">Instagram</div>
+        <div class="rank">✨ RANKED FOR YOU</div>
+        <div class="post"><div class="row" style="padding:8px 10px"><div class="av" style="width:30px;height:30px;font-size:11px;background:#4f5bd5">KH</div><b>krish_h</b></div>
+          <div class="ph"></div><div class="acts"><span>♡</span><span>💬</span><span>➤</span><span class="sv">🔖</span></div><p><b>124 likes</b> · Golden hour 🌅</p></div></div>
+      <!-- 9 engagement -->
+      <div class="scr" data-s="9" id="eng"><div style="font:italic 700 22px Georgia,serif;margin-bottom:6px">Instagram</div>
+        <div class="post" style="opacity:1;transform:none;animation:none"><div class="row" style="padding:8px 10px"><div class="av" style="width:30px;height:30px;font-size:11px;background:#4f5bd5">KH</div><b>krish_h</b></div>
+          <div class="ph"><span class="hrt">❤</span></div><div class="acts"><span class="lk">♡</span><span class="cm">💬</span><span>➤</span><span class="sv">🔖</span></div><p><b id="lc">124</b> likes · Golden hour 🌅</p></div>
+        <div class="bub"><b>ishika_m</b> Stunning shot! 🔥<small style="display:block;color:#777">Engagement recorded by backend</small></div></div>
+      <!-- 10 notif -->
+      <div class="scr" data-s="10" style="padding:0"><div class="wall"><span id="clk">9:41</span></div>
+        <div class="notif"><div class="av" style="width:38px;height:38px;flex:none">❤</div><div><b>Instagram</b><small>krish_h and 3 others liked your post · now</small></div></div></div>
+      <div class="tab"><span>⌂</span><span>⌕</span><span>⊕</span><span>▶</span><span>☺</span></div>
+    </div></div>
+    <div class="side">
+      <h3 style="margin-top:0">User journey · live walkthrough</h3>
+      <ul class="sl" id="sl"></ul>
+      <div class="ctl"><button id="pp">⏸ Pause</button><button id="rs">↺ Restart</button><span>Click any step to jump to it.</span></div>
+    </div>
+  </div>
+  <h3>Same flow as a three-lane diagram</h3>
   <div class="lanes">
     <div class="lane"><b>USER</b><div>
       <div class="step"><i>1</i>Sign up / log in</div>
@@ -606,6 +750,49 @@ const cols=['#d62976','#962fbf','#fa7e1e','#4f5bd5'];
   x.fillStyle=cols[i%4];x.globalAlpha=.55;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
   for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.globalAlpha=(1-d/120)*.22;x.strokeStyle=cols[i%4];x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
  requestAnimationFrame(t)})()})();
+
+/* mobile app walkthrough */
+(()=>{
+const sc=document.getElementById('scr'),scr=[...sc.querySelectorAll('.scr')],fg=document.getElementById('fg'),sl=document.getElementById('sl');
+const lane=[...document.querySelectorAll('.lanes .step')].map(e=>({e,n:parseInt(e.querySelector('i').textContent)||null,t:e.querySelector('i').textContent}));
+const sceneDefs=[
+ {s:'1',steps:[1],title:'Sign up / log in',who:'USER',dur:3600,tap:[['.btn',0,1900]],tabs:0},
+ {s:'2',steps:[2],title:'Authenticate',who:'BACKEND',dur:3600,tabs:0},
+ {s:'3',steps:[3],title:'Create profile & follow accounts',who:'USER',dur:4200,tap:[['.fol',0,1000],['.fol',1,1700],['.fol',2,2400]],tabs:0},
+ {s:'4',steps:[4],title:'Upload photo / Reel (client compress)',who:'USER',dur:4000,tap:[['.grid3 .pick',0,1000],['.btn',0,3300]],tabs:0},
+ {s:'5',steps:[5],title:'Store metadata; return media ID',who:'BACKEND',dur:1700,tabs:0,keep:1},
+ {s:'5',steps:[6],title:'Transcode video; make thumbnails',who:'BACKGROUND · async',dur:1700,tabs:0,cont:1},
+ {s:'5',steps:[7],title:'Blob storage; CDN delivery',who:'BACKGROUND · async',dur:1700,tabs:0,cont:1},
+ {s:'8',steps:[8],title:'Serve ranked feed',who:'BACKEND',dur:3000,tabs:1},
+ {s:'9',steps:[9],title:'Like, comment, share, save',who:'USER',dur:4200,tap:[['.ph',0,1300]],tabs:1},
+ {s:'9',steps:['↳'],title:'Record engagement',who:'BACKEND',dur:1500,tabs:1,cont:1},
+ {s:'10',steps:[10],title:'Fan out notifications; update signals / analytics',who:'BACKGROUND · async',dur:3500,tabs:0}
+];
+sl.innerHTML=sceneDefs.map((d,i)=>`<li data-i="${i}"><b>${d.steps[0]}</b>${d.title}<small>${d.who}</small></li>`).join('');
+const lis=[...sl.children];let cur=-1,timers=[],paused=false,vis=false,t0=0,left=0,nextT;
+const at=(ms,f)=>timers.push(setTimeout(f,ms));
+function clear(){timers.forEach(clearTimeout);timers=[]}
+function show(i){
+ clear();cur=i;const d=sceneDefs[i];
+ lis.forEach((l,k)=>{l.classList.toggle('act',k==i);l.classList.toggle('done',k<i)});
+ lane.forEach(x=>x.e.classList.toggle('hl',d.steps.some(v=>String(v)==x.t.trim().split(' ')[0]||v==x.n)));
+ const el=sc.querySelector(`.scr[data-s="${d.s}"]`);
+ if(!d.cont){scr.forEach(x=>{x.classList.remove('on','run','liked','saved')});void el.offsetWidth;el.classList.add('on','run')}
+ sc.classList.toggle('tabs',!!d.tabs);
+ fg.classList.remove('on');
+ (d.tap||[]).forEach(([q,k,t])=>{at(Math.max(t-700,450),()=>{const r=el.querySelectorAll(q)[k].getBoundingClientRect(),b=sc.getBoundingClientRect();fg.style.left=(r.left-b.left+r.width/2)+'px';fg.style.top=(r.top-b.top+r.height/2)+'px';fg.classList.add('on')});at(t,()=>{fg.classList.add('press')});at(t+200,()=>fg.classList.remove('press'));at(t+600,()=>fg.classList.remove('on'))});
+ if(d.s=='9'&&!d.cont){const lc=document.getElementById('lc');lc.textContent='124';at(1450,()=>{el.classList.add('liked');lc.textContent='125'});at(3100,()=>el.classList.add('saved'));at(2300,()=>{})}
+ if(d.s=='10'){const c=document.getElementById('clk');c.textContent='9:41'}
+ clearTimeout(nextT);t0=Date.now();left=d.dur;nextT=setTimeout(next,left);
+}
+function next(){show((cur+1)%sceneDefs.length)}
+document.getElementById('pp').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶ Play':'⏸ Pause';
+ if(paused){clearTimeout(nextT);clear();left-=Date.now()-t0;sc.querySelectorAll('.scr.run').forEach(x=>x.style.animationPlayState='paused')}
+ else show(cur)};
+document.getElementById('rs').onclick=()=>{paused=false;document.getElementById('pp').textContent='⏸ Pause';show(0)};
+lis.forEach(l=>l.onclick=()=>{paused=false;document.getElementById('pp').textContent='⏸ Pause';let i=+l.dataset.i;while(i>0&&sceneDefs[i].cont)i--;show(i)});
+new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting&&!vis){vis=true;show(0)}else if(!x.isIntersecting&&vis&&!paused){vis=false;clearTimeout(nextT);clear()}})},{threshold:.3}).observe(sc);
+})();
 </script>
 </body>
 </html>
